@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Modern Calculator</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#0f172a,#2563eb,#f8fafc);
+    background-size:400% 400%;
+    animation:gradient 12s ease infinite;
+    font-family:'Segoe UI',sans-serif;
+}
+
+@keyframes gradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.calculator{
+    width:380px;
+    max-width:95%;
+    padding:25px;
+    border-radius:25px;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+    animation:pop .8s ease;
+}
+
+@keyframes pop{
+    from{
+        opacity:0;
+        transform:translateY(50px) scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.title{
+    text-align:center;
+    color:white;
+    font-weight:bold;
+    letter-spacing:2px;
+    margin-bottom:20px;
+}
+
+#num{
+    width:100%;
+    height:70px;
+    border:none;
+    border-radius:15px;
+    padding:15px;
+    margin-bottom:20px;
+    font-size:2rem;
+    text-align:right;
+    background:white;
+    color:#0f172a;
+    box-shadow:inset 0 5px 10px rgba(0,0,0,.15);
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+button{
+    height:65px;
+    border:none;
+    border-radius:15px;
+    font-size:1.2rem;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 20px rgba(0,0,0,.2);
+}
+
+button:active{
+    transform:scale(.95);
+}
+
+.num-btn{
+    background:white;
+    color:#0f172a;
+}
+
+.operator{
+    background:#2563eb;
+    color:white;
+}
+
+.equal{
+    background:#22c55e;
+    color:white;
+}
+
+.delete{
+    background:#f59e0b;
+    color:white;
+}
+
+.clear{
+    background:#ef4444;
+    color:white;
+}
+
+.equal{
+    grid-column:span 2;
+}
+
+@media(max-width:500px){
+
+.calculator{
+    padding:18px;
+}
+
+button{
+    height:55px;
+    font-size:1rem;
+}
+
+#num{
+    height:60px;
+    font-size:1.5rem;
+}
+
+.title{
+    font-size:1.4rem;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <h2 class="title">🧮 BASIC CALCULATOR</h2>
+
+    <input type="text" id="num" disabled>
+
+    <div class="buttons">
+
+        <button class="num-btn" onclick="getNum(7)">7</button>
+        <button class="num-btn" onclick="getNum(8)">8</button>
+        <button class="num-btn" onclick="getNum(9)">9</button>
+        <button class="operator" onclick="getNum('/')">÷</button>
+
+        <button class="num-btn" onclick="getNum(4)">4</button>
+        <button class="num-btn" onclick="getNum(5)">5</button>
+        <button class="num-btn" onclick="getNum(6)">6</button>
+        <button class="operator" onclick="getNum('*')">×</button>
+
+        <button class="num-btn" onclick="getNum(1)">1</button>
+        <button class="num-btn" onclick="getNum(2)">2</button>
+        <button class="num-btn" onclick="getNum(3)">3</button>
+        <button class="operator" onclick="getNum('-')">−</button>
+
+        <button class="num-btn" onclick="getNum(0)">0</button>
+        <button class="num-btn" onclick="getNum('.')">.</button>
+        <button class="operator" onclick="getNum('%')">%</button>
+        <button class="operator" onclick="getNum('+')">+</button>
+
+        <button class="delete" onclick="del()">DEL</button>
+        <button class="clear" onclick="ClearInput()">C</button>
+        <button class="equal" onclick="get()">=</button>
+
+    </div>
+
+</div>
+
+<script>
+
+function getNum(number){
+    num.value += number;
+}
+
+function get(){
+    if(num.value===""){
+        return;
+    }
+
+    try{
+        num.value = eval(num.value);
+    }catch{
+        num.value="Error";
+        setTimeout(()=>{
+            num.value="";
+        },1000);
+    }
+}
+
+function del(){
+    num.value = num.value.slice(0,-1);
+}
+
+function ClearInput(){
+    num.value="";
+}
+
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+</body>
+</html>
